@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Panduan belajar JavaScript dari dasar sampai DOM dan event handling, lengkap dengan contoh interaktif.">
+  <title>JavaScript — Panduan Belajar Interaktif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#beranda" aria-label="Beranda JavaScript">
+        <span class="brand-mark">JS</span>
+        <span><strong>Belajar JavaScript</strong><small>Dasar sampai DOM</small></span>
+      </a>
+      <div class="sidebar-progress">
+        <div class="progress-line"><span id="progressFill"></span></div>
+        <div class="progress-caption"><span>Progres belajar</span><strong id="progressText">0%</strong></div>
+      </div>
+      <div class="nav-label">MATERI</div>
+      <nav id="lessonNav" class="lesson-nav" aria-label="Navigasi materi"></nav>
+      <div class="sidebar-bottom">
+        <span class="tiny-dot"></span>
+        <span>Belajar pelan-pelan, yang penting paham.</span>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuButton" aria-label="Buka navigasi">☰</button>
+        <div class="breadcrumbs"><span>Belajar</span><span class="crumb-slash">/</span><strong id="currentCrumb">JavaScript</strong></div>
+        <div class="top-actions">
+          <label class="search-wrap" for="searchInput">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" id="searchInput" placeholder="Cari materi..." autocomplete="off">
+            <kbd>Ctrl K</kbd>
+          </label>
+          <button class="icon-button theme-button" id="themeButton" aria-label="Ganti tema" title="Ganti tema">◐</button>
+        </div>
+      </header>
+
+      <div id="searchResults" class="search-results" hidden></div>
+      <div id="contentRoot" class="content-root">
+        <section class="hero" id="beranda">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> JAVASCRIPT FUNDAMENTALS</div>
+            <h1>Belajar JavaScript,<br><span>mulai dari nol.</span></h1>
+            <p>Pelajari JavaScript dari dasar, manipulasi DOM, sampai event handling melalui penjelasan bertahap, aturan sintaks, peringatan, dan contoh yang bisa kamu coba langsung.</p>
+            <div class="hero-actions">
+              <a class="primary-button" href="#pengantar">Mulai belajar <span>→</span></a>
+              <span class="hero-meta"><span class="meta-icon">⌘</span> <span id="heroLessonCount">21 bab</span> · contoh interaktif</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="js-tile">JS<span>;</span></div>
+            <div class="float-chip chip-one">let belajar = true;</div>
+            <div class="float-chip chip-two">console.log("Hai!")</div>
+            <div class="float-chip chip-three">{ code }</div>
+          </div>
+        </section>
+
+        <section class="welcome-strip">
+          <div class="welcome-icon">✦</div>
+          <div><strong>Tips belajar</strong><p>Baca penjelasannya, perhatikan hasil contoh, lalu tekan <b>Jalankan</b>. Ubah kodenya sedikit demi sedikit untuk melihat apa yang terjadi.</p></div>
+        </section>
+
+        <div class="section-heading" id="daftarMateri">
+          <div><span class="eyebrow">ROADMAP</span><h2>Daftar materi</h2><p>Urut dari konsep paling dasar menuju manipulasi halaman web.</p></div>
+          <span class="lesson-count" id="lessonCount">21 PELAJARAN</span>
+        </div>
+        <div class="roadmap-grid" id="roadmapGrid"></div>
+        <div id="lessonsRoot"></div>
+        <footer class="site-footer">
+          <div class="footer-mark">JS<span>;</span></div>
+          <div><strong>Satu langkah kecil setiap hari.</strong><p>Catatan belajar JavaScript · Dibuat untuk latihan mandiri.</p></div>
+          <a href="#beranda">Kembali ke atas ↑</a>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
